@@ -1,0 +1,245 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif; 
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+.nav-bar {
+    z-index: 1000;
+    position: fixed;
+    height: 10svh;
+    width: 80vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    left: 50%;
+    transform: translate(-50%, 0);
+}
+
+.logo {
+    height: 70%; 
+    object-fit: contain;
+    -webkit-user-drag: none;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}
+
+.links {
+    width: 80%;
+    display: flex;
+}
+
+.links-izquierda,
+.links-derecha {
+    flex-grow: 1; 
+    display: flex;
+    align-items: center;
+}
+
+.links-izquierda {
+    justify-content: flex-start;
+    gap: 20px;
+    padding-left: 20px;
+}
+
+.links-derecha {
+    justify-content: flex-end;
+    gap: 20px;
+    padding-right: 20px;
+}
+
+a {
+    color: #ffffff;
+    text-decoration: none; 
+    font-weight: 600; 
+    transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+    color: rgb(173, 173, 173);
+}
+
+.fondo-textura {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-size: cover; 
+    background-image: url("img/textura.gif");
+    mix-blend-mode: multiply;
+    opacity: 0; 
+    pointer-events: none;
+    z-index: 100;
+}
+
+.marco {
+    position: absolute;
+    height: 80svh;
+    width: 80vw;
+    border: none; 
+    border-radius: 5px;
+    border: 2px solid white;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    color: #ffffff;
+}
+.inicio {
+    background-color: #000000c9;
+    position: absolute;
+    height: 80svh;
+    width: 80vw;
+    border: none; 
+    border-radius: 5px;
+    border: 2px solid white;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    padding: 60px;
+    color: #ffffff;
+}
+
+.inicio h1 {
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 0.8;
+    margin-bottom: 20px;
+}
+
+.inicio h2 {
+    font-size: 3rem;
+    font-weight: 900;
+}
+
+.bio-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.bio-izquierda {
+    width: 45%;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.bio-derecha {
+    width: 45%;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #b3b3b3;
+}
+
+.mosaic-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -1;
+    opacity: 0.15;
+}
+
+.mosaic-track {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: scroll-mosaic 100s linear infinite;
+}
+
+.mosaic-track img {
+    width: 10vw;
+    height: 100vh;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: #000000 solid 5px;
+}
+
+@keyframes scroll-mosaic {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+.inicio-fondo{
+    height: 100%;
+    width: 100%;
+    z-index: -2;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 10%;
+    -webkit-user-drag: none;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}
+
+.inicio-imagen {
+    z-index: -1;
+    position: absolute; 
+    width: 250px; 
+    height: auto; 
+    border-radius: 25px;
+    -webkit-user-drag: none;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}
+
+.inicio h1, .inicio h2, .bio-container {
+    position: relative;
+    z-index: 5;
+}
+
+#fade-overlay {
+    position: fixed; /* Fija la capa sobre todo el contenido */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000000; /* Color negro de inicio */
+    opacity: 1; /* Completamente visible (negro) al inicio */
+    z-index: 9999; /* Asegura que esté por encima de TODO */
+    transition: opacity 1.5s ease-out; /* 1.5 segundos de duración, con un final suave */
+    pointer-events: none; /* Permite hacer clic a través de la capa cuando la transición ha terminado */
+}
+
+/* Esta clase se añade con JavaScript para iniciar el desvanecimiento */
+#fade-overlay.hidden {
+    opacity: 0;
+}
+.numero-de-pagina{
+    z-index: -1;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    -webkit-user-drag: none;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}
