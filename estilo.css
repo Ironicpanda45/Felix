@@ -189,7 +189,7 @@ a:hover {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    opacity: 10%;
+    opacity: 5%;
     -webkit-user-drag: none;
     user-select: none;
     -moz-user-select: none;
@@ -208,6 +208,10 @@ a:hover {
     -moz-user-select: none;
     -webkit-user-select: none;
     -ms-user-select: none;
+    transition: scale 0.2s ease;
+}
+.inicio-imagen:hover{
+    scale: 1.05;
 }
 
 .inicio h1, .inicio h2, .bio-container {
@@ -224,13 +228,15 @@ a:hover {
     background-color: #000000; /* Color negro de inicio */
     opacity: 1; /* Completamente visible (negro) al inicio */
     z-index: 9999; /* Asegura que esté por encima de TODO */
-    transition: opacity 1.5s ease-out; /* 1.5 segundos de duración, con un final suave */
-    pointer-events: none; /* Permite hacer clic a través de la capa cuando la transición ha terminado */
+    transition: opacity 1.5s ease-out, visibility 0s 1.5s;
+    visibility: visible; /* NUEVO: Asegura que esté visible antes de la transición */
+    pointer-events: none; /* Esto estaba bien, pero lo dejamos */
 }
 
-/* Esta clase se añade con JavaScript para iniciar el desvanecimiento */
+/* Esta clase se añade con JavaScript */
 #fade-overlay.hidden {
     opacity: 0;
+    visibility: hidden; /* NUEVO: Se hace invisible, pero con un retraso (ver transition) */
 }
 .numero-de-pagina{
     z-index: -1;
